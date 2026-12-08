@@ -1,6 +1,6 @@
 # Concept Research Scout
 
-> **Data and licences.** Code here is MIT-licensed. Files derived from the ISLES'24 and CT-RATE datasets (per-patient tables, processed maps, scores) are shared under **CC BY-NC-SA 4.0**, with credit to the dataset authors. See [DATA_NOTICE.md](DATA_NOTICE.md) for the sources, citations and which files are covered.
+> **Data and licences.** Code here is MIT-licensed. Files adapted from the ISLES'24 dataset (per-patient tables, processed maps) are shared under **CC BY-NC-SA 4.0**, with credit to the dataset authors. CT-RATE results are kept as aggregates only, under CT-RATE's own terms. See [DATA_NOTICE.md](DATA_NOTICE.md) for the sources, citations and which files are covered.
 
 A human-supervised research discovery loop for finding **interesting,
 feasible, concept-focused medical-imaging projects** — run by two AI agent

@@ -1522,7 +1522,7 @@ There is a defensible study here: measure how much a *specific released CT-CLIP 
 
 ## Facts actually verified
 
-- **Verified fact:** the official CT-CLIP repository states that 25,692 CT volumes expand to 50,188 through “various reconstructions,” defines names as `split_patientID_scanID_reconstructionID`, and gives `valid_53_a_1` as a worked example. This verifies an identifiable reconstruction grouping, not yet that every same-scan group is a clean matched-kernel pair. Official repository: https://github.com/ibrahimethemhamamci/CT-CLIP ; paper identifier: arXiv:2403.17834, subsequently listed by the dataset card as *Nature Biomedical Engineering* (2026).
+- **Verified fact:** the official CT-CLIP repository states that 25,692 CT volumes expand to 50,188 through “various reconstructions,” defines names as `split_patientID_scanID_reconstructionID`, and gives `[CT-RATE volume ID removed]` as a worked example. This verifies an identifiable reconstruction grouping, not yet that every same-scan group is a clean matched-kernel pair. Official repository: https://github.com/ibrahimethemhamamci/CT-CLIP ; paper identifier: arXiv:2403.17834, subsequently listed by the dataset card as *Nature Biomedical Engineering* (2026).
 - **Verified fact:** the current official Hugging Face card requires login and agreement to share contact information; it calls the repository publicly accessible subject to conditions, prohibits redistribution, and reports a total size of 21.3 TB. It does not describe a manual approval step. Official dataset: https://huggingface.co/datasets/ibrahimhamamci/CT-RATE
 - **Verified fact:** the official repository reports approximately 0.5 seconds per volume for ClassFine inference and says inference can run on smaller GPUs. It also warns that changing encoder patch size to fit memory can affect small-pathology performance. This supports bounded inference, but not reproducibility on an arbitrary Colab GPU without first reproducing the released preprocessing and logits.
 - **Source-supported interpretation:** paired reconstructions are a valuable within-acquisition perturbation because anatomy and acquisition are substantially held fixed.
@@ -1762,8 +1762,8 @@ authorized variants ran, in the preregistered order and with one seed:
 
 | Execution | Input | Result | Time | Peak GPU memory |
 |---|---|---|---:|---:|
-| `exec1_A` | Br40f `valid_1004_a_1.nii.gz` | 18 finite named scores | 5.21 s | 4.10 GB |
-| `exec2_B` | Br60f `valid_1004_a_2.nii.gz` | 18 finite named scores | 4.96 s | 4.10 GB |
+| `exec1_A` | Br40f `[CT-RATE volume ID removed]` | 18 finite named scores | 5.21 s | 4.10 GB |
+| `exec2_B` | Br60f `[CT-RATE volume ID removed]` | 18 finite named scores | 4.96 s | 4.10 GB |
 | `exec3_A_repeat` | repeated Br40f A | 18 finite named scores, bit-identical to `exec1_A` | 4.81 s | 4.10 GB |
 
 Total recorded GPU time was 0.250 minutes, below the 45-minute cap. Batch size was
@@ -2239,7 +2239,7 @@ frozen_scope:
     analysis_population_rule: "The analysis population is pair_manifest.csv byte-for-byte, identified by the SHA-256 recorded below -- not the counts."
   pair_manifest_sha256: "5dc0f07fbc9aa01a30c3ad4f5bdfb6d7cd078db58392b7e4329bd37b38c12d38"   # filling this amends the contract; re-approval is machinery-enforced
   unique_volume_count: 850    # computed as distinct VolumeNames in the manifest; 425 x 2 = 850 is NOT assumed
-  anchor_pair_exclusion: "The v1 load-probe pair (valid_1004_a_1.nii.gz | valid_1004_a_2.nii.gz), whose per-head scores were exposed by contract v1 and declared uninterpretable there, appears in the manifest flagged anchor_excluded=true. Its paired deltas are excluded from every tier-1 and tier-2 confirmatory statistic (context memo section 4; v1 contract terms) and are reported only as anchor diagnostics. Confirmatory Br40f|Br60f statistics therefore use 236 pairs; both raw and counted denominators are reported."
+  anchor_pair_exclusion: "The v1 load-probe pair ([CT-RATE volume ID removed] | [CT-RATE volume ID removed]), whose per-head scores were exposed by contract v1 and declared uninterpretable there, appears in the manifest flagged anchor_excluded=true. Its paired deltas are excluded from every tier-1 and tier-2 confirmatory statistic (context memo section 4; v1 contract terms) and are reported only as anchor diagnostics. Confirmatory Br40f|Br60f statistics therefore use 236 pairs; both raw and counted denominators are reported."
   vendor_scope_limitation: "462 of 464 Stage-0-audited volumes are Siemens. Every claim from this study is vendor-scoped (predominantly single-vendor); no cross-vendor or cross-site statement is permitted."
 
 # ---------------------------------------------------------------------------
@@ -2329,10 +2329,10 @@ execution_model:
   per_chunk_manifest: "Each chunk writes chunk_manifest.csv (every input file's SHA-256, sizes, VolumeNames, pair_ids) persisted to the results bundle before the next chunk begins."
   per_chunk_environment: "Each chunk writes environment.json: GPU model, CUDA version, PyTorch version, package versions, session identifier."
   anchor:
-    pair: "valid_1004_a_1.nii.gz (Br40f) | valid_1004_a_2.nii.gz (Br60f) -- the v1 load-probe pair, scores already exposed and declared uninterpretable"
+    pair: "[CT-RATE volume ID removed] (Br40f) | [CT-RATE volume ID removed] (Br60f) -- the v1 load-probe pair, scores already exposed and declared uninterpretable"
     input_sha256:
-      valid_1004_a_1.nii.gz: "b058a53eff9f226dbff9725fade98fde412ac56e78a976e404e5c77e8e84f7bd"
-      valid_1004_a_2.nii.gz: "dd581f82142646a4ad616cfc6f6b4a6ce8a058f029d47cff04004f1fc7bc2751"
+      [CT-RATE volume ID removed]: "b058a53eff9f226dbff9725fade98fde412ac56e78a976e404e5c77e8e84f7bd"
+      [CT-RATE volume ID removed]: "dd581f82142646a4ad616cfc6f6b4a6ce8a058f029d47cff04004f1fc7bc2751"
     protocol: "At every session start, before any chunk work: obtain the anchor volumes (persistent-storage caching across sessions is permitted; SHA-256 verified before every use), run A, run B, run A again. Within-session check: the A repeat must be bit-identical (score_hex equality). Cross-session check: per-head probabilities of A and B are compared to the v1 reference (probes/004/results/per_sample.csv, git blob ea1cdd3fb463cafa9c1f7bc7ec048d2c7c320cc1, rows exec1_A and exec2_B)."
     cross_session_tolerance: "Maximum per-head absolute difference on the probability scale <= 1.0e-4, fixed here before bulk execution. Rationale: hardware may legitimately differ across sessions and floating-point reduction order with it, so bit-identity cannot be demanded cross-session; same-session pairing is the load-bearing protection for the paired estimand. 1.0e-4 is ~70x smaller than the one observed diagnostic A-vs-B reconstruction difference (7.0e-3, v1) while generous to cross-GPU arithmetic variation. Anchor drift beyond tolerance is invalidating for the session (no chunk from it counts; the chunk is redone after diagnosis)."
     counting: "All anchor executions are excluded from every scientific statistic; they are logged to anchor_log.csv."
@@ -3165,72 +3165,72 @@ Br40f|Br44f,15,Consolidation,4,2,2,insufficient labels for AUROC
 Br40f|Br44f,16,Bronchiectasis,4,0,4,insufficient labels for AUROC
 Br40f|Br44f,17,Interlobular septal thickening,4,1,3,insufficient labels for AUROC
 session_id,timestamp_utc,execution,volume_name,cached,within_session_bit_identical,max_abs_dev_vs_v1,tolerance,in_tolerance,scores_hex
-20260815T180544Z-f80be290,2026-08-15T18:23:19Z,anchor_A,valid_1004_a_1.nii.gz,true,,0.0,0.0001,true,0x1.2024ae0000000p-1|0x1.152a560000000p-1|0x1.f3c4ca0000000p-2|0x1.22e3a20000000p-1|0x1.1fadc80000000p-1|0x1.06b4980000000p-1|0x1.15ba6a0000000p-1|0x1.0ccc140000000p-1|0x1.0f9b020000000p-1|0x1.0de3b40000000p-1|0x1.03ce060000000p-1|0x1.186dac0000000p-1|0x1.deaae20000000p-2|0x1.0f2a060000000p-1|0x1.2e711c0000000p-1|0x1.0d9b8c0000000p-1|0x1.1bf9e40000000p-1|0x1.fc87220000000p-2
-20260815T180544Z-f80be290,2026-08-15T18:23:19Z,anchor_B,valid_1004_a_2.nii.gz,true,,0.0,0.0001,true,0x1.1e5f040000000p-1|0x1.146dd60000000p-1|0x1.f2339e0000000p-2|0x1.1fcf8a0000000p-1|0x1.1e81ec0000000p-1|0x1.066f4e0000000p-1|0x1.13bbc40000000p-1|0x1.0d26dc0000000p-1|0x1.0e59d80000000p-1|0x1.0e57460000000p-1|0x1.020d400000000p-1|0x1.18f0f20000000p-1|0x1.d77f2c0000000p-2|0x1.0ef13a0000000p-1|0x1.2dea680000000p-1|0x1.0a74ea0000000p-1|0x1.1c46960000000p-1|0x1.f96e9a0000000p-2
-20260815T180544Z-f80be290,2026-08-15T18:23:19Z,anchor_A_repeat,valid_1004_a_1.nii.gz,true,true,,0.0001,,0x1.2024ae0000000p-1|0x1.152a560000000p-1|0x1.f3c4ca0000000p-2|0x1.22e3a20000000p-1|0x1.1fadc80000000p-1|0x1.06b4980000000p-1|0x1.15ba6a0000000p-1|0x1.0ccc140000000p-1|0x1.0f9b020000000p-1|0x1.0de3b40000000p-1|0x1.03ce060000000p-1|0x1.186dac0000000p-1|0x1.deaae20000000p-2|0x1.0f2a060000000p-1|0x1.2e711c0000000p-1|0x1.0d9b8c0000000p-1|0x1.1bf9e40000000p-1|0x1.fc87220000000p-2
-20260815T231124Z-8e185556,2026-08-15T23:24:14Z,anchor_A,valid_1004_a_1.nii.gz,true,,0.0,0.0001,true,0x1.2024ae0000000p-1|0x1.152a560000000p-1|0x1.f3c4ca0000000p-2|0x1.22e3a20000000p-1|0x1.1fadc80000000p-1|0x1.06b4980000000p-1|0x1.15ba6a0000000p-1|0x1.0ccc140000000p-1|0x1.0f9b020000000p-1|0x1.0de3b40000000p-1|0x1.03ce060000000p-1|0x1.186dac0000000p-1|0x1.deaae20000000p-2|0x1.0f2a060000000p-1|0x1.2e711c0000000p-1|0x1.0d9b8c0000000p-1|0x1.1bf9e40000000p-1|0x1.fc87220000000p-2
-20260815T231124Z-8e185556,2026-08-15T23:24:14Z,anchor_B,valid_1004_a_2.nii.gz,true,,0.0,0.0001,true,0x1.1e5f040000000p-1|0x1.146dd60000000p-1|0x1.f2339e0000000p-2|0x1.1fcf8a0000000p-1|0x1.1e81ec0000000p-1|0x1.066f4e0000000p-1|0x1.13bbc40000000p-1|0x1.0d26dc0000000p-1|0x1.0e59d80000000p-1|0x1.0e57460000000p-1|0x1.020d400000000p-1|0x1.18f0f20000000p-1|0x1.d77f2c0000000p-2|0x1.0ef13a0000000p-1|0x1.2dea680000000p-1|0x1.0a74ea0000000p-1|0x1.1c46960000000p-1|0x1.f96e9a0000000p-2
-20260815T231124Z-8e185556,2026-08-15T23:24:14Z,anchor_A_repeat,valid_1004_a_1.nii.gz,true,true,,0.0001,,0x1.2024ae0000000p-1|0x1.152a560000000p-1|0x1.f3c4ca0000000p-2|0x1.22e3a20000000p-1|0x1.1fadc80000000p-1|0x1.06b4980000000p-1|0x1.15ba6a0000000p-1|0x1.0ccc140000000p-1|0x1.0f9b020000000p-1|0x1.0de3b40000000p-1|0x1.03ce060000000p-1|0x1.186dac0000000p-1|0x1.deaae20000000p-2|0x1.0f2a060000000p-1|0x1.2e711c0000000p-1|0x1.0d9b8c0000000p-1|0x1.1bf9e40000000p-1|0x1.fc87220000000p-2
+20260815T180544Z-f80be290,2026-08-15T18:23:19Z,anchor_A,[CT-RATE volume ID removed],true,,0.0,0.0001,true,0x1.2024ae0000000p-1|0x1.152a560000000p-1|0x1.f3c4ca0000000p-2|0x1.22e3a20000000p-1|0x1.1fadc80000000p-1|0x1.06b4980000000p-1|0x1.15ba6a0000000p-1|0x1.0ccc140000000p-1|0x1.0f9b020000000p-1|0x1.0de3b40000000p-1|0x1.03ce060000000p-1|0x1.186dac0000000p-1|0x1.deaae20000000p-2|0x1.0f2a060000000p-1|0x1.2e711c0000000p-1|0x1.0d9b8c0000000p-1|0x1.1bf9e40000000p-1|0x1.fc87220000000p-2
+20260815T180544Z-f80be290,2026-08-15T18:23:19Z,anchor_B,[CT-RATE volume ID removed],true,,0.0,0.0001,true,0x1.1e5f040000000p-1|0x1.146dd60000000p-1|0x1.f2339e0000000p-2|0x1.1fcf8a0000000p-1|0x1.1e81ec0000000p-1|0x1.066f4e0000000p-1|0x1.13bbc40000000p-1|0x1.0d26dc0000000p-1|0x1.0e59d80000000p-1|0x1.0e57460000000p-1|0x1.020d400000000p-1|0x1.18f0f20000000p-1|0x1.d77f2c0000000p-2|0x1.0ef13a0000000p-1|0x1.2dea680000000p-1|0x1.0a74ea0000000p-1|0x1.1c46960000000p-1|0x1.f96e9a0000000p-2
+20260815T180544Z-f80be290,2026-08-15T18:23:19Z,anchor_A_repeat,[CT-RATE volume ID removed],true,true,,0.0001,,0x1.2024ae0000000p-1|0x1.152a560000000p-1|0x1.f3c4ca0000000p-2|0x1.22e3a20000000p-1|0x1.1fadc80000000p-1|0x1.06b4980000000p-1|0x1.15ba6a0000000p-1|0x1.0ccc140000000p-1|0x1.0f9b020000000p-1|0x1.0de3b40000000p-1|0x1.03ce060000000p-1|0x1.186dac0000000p-1|0x1.deaae20000000p-2|0x1.0f2a060000000p-1|0x1.2e711c0000000p-1|0x1.0d9b8c0000000p-1|0x1.1bf9e40000000p-1|0x1.fc87220000000p-2
+20260815T231124Z-8e185556,2026-08-15T23:24:14Z,anchor_A,[CT-RATE volume ID removed],true,,0.0,0.0001,true,0x1.2024ae0000000p-1|0x1.152a560000000p-1|0x1.f3c4ca0000000p-2|0x1.22e3a20000000p-1|0x1.1fadc80000000p-1|0x1.06b4980000000p-1|0x1.15ba6a0000000p-1|0x1.0ccc140000000p-1|0x1.0f9b020000000p-1|0x1.0de3b40000000p-1|0x1.03ce060000000p-1|0x1.186dac0000000p-1|0x1.deaae20000000p-2|0x1.0f2a060000000p-1|0x1.2e711c0000000p-1|0x1.0d9b8c0000000p-1|0x1.1bf9e40000000p-1|0x1.fc87220000000p-2
+20260815T231124Z-8e185556,2026-08-15T23:24:14Z,anchor_B,[CT-RATE volume ID removed],true,,0.0,0.0001,true,0x1.1e5f040000000p-1|0x1.146dd60000000p-1|0x1.f2339e0000000p-2|0x1.1fcf8a0000000p-1|0x1.1e81ec0000000p-1|0x1.066f4e0000000p-1|0x1.13bbc40000000p-1|0x1.0d26dc0000000p-1|0x1.0e59d80000000p-1|0x1.0e57460000000p-1|0x1.020d400000000p-1|0x1.18f0f20000000p-1|0x1.d77f2c0000000p-2|0x1.0ef13a0000000p-1|0x1.2dea680000000p-1|0x1.0a74ea0000000p-1|0x1.1c46960000000p-1|0x1.f96e9a0000000p-2
+20260815T231124Z-8e185556,2026-08-15T23:24:14Z,anchor_A_repeat,[CT-RATE volume ID removed],true,true,,0.0001,,0x1.2024ae0000000p-1|0x1.152a560000000p-1|0x1.f3c4ca0000000p-2|0x1.22e3a20000000p-1|0x1.1fadc80000000p-1|0x1.06b4980000000p-1|0x1.15ba6a0000000p-1|0x1.0ccc140000000p-1|0x1.0f9b020000000p-1|0x1.0de3b40000000p-1|0x1.03ce060000000p-1|0x1.186dac0000000p-1|0x1.deaae20000000p-2|0x1.0f2a060000000p-1|0x1.2e711c0000000p-1|0x1.0d9b8c0000000p-1|0x1.1bf9e40000000p-1|0x1.fc87220000000p-2
 timestamp_utc,session_id,context,volume_name,sha256,size_bytes,category
-2026-08-15T09:57:01Z,20260815T094338Z-571b8061,anchor,valid_1004_a_1.nii.gz,b058a53eff9f226dbff9725fade98fde412ac56e78a976e404e5c77e8e84f7bd,151159501,qa_retry
-2026-08-15T09:57:25Z,20260815T094338Z-571b8061,anchor,valid_1004_a_2.nii.gz,dd581f82142646a4ad616cfc6f6b4a6ce8a058f029d47cff04004f1fc7bc2751,169076848,qa_retry
-2026-08-15T18:23:22Z,20260815T180544Z-f80be290,chunk_01,valid_1004_a_1.nii.gz,b058a53eff9f226dbff9725fade98fde412ac56e78a976e404e5c77e8e84f7bd,151159501,scientific_first_time
-2026-08-15T18:23:25Z,20260815T180544Z-f80be290,chunk_01,valid_1004_a_2.nii.gz,dd581f82142646a4ad616cfc6f6b4a6ce8a058f029d47cff04004f1fc7bc2751,169076848,scientific_first_time
-2026-08-15T18:23:33Z,20260815T180544Z-f80be290,chunk_01,valid_100_a_1.nii.gz,8c15f10eb5f0a40212c55e71cfeb208f807ce791fd3cd555bee0854525c8f7f5,172856568,scientific_first_time
-2026-08-15T18:23:50Z,20260815T180544Z-f80be290,chunk_01,valid_100_a_2.nii.gz,8b0a0b89486231716c29b7fd65cd9fc47ddd643f7338d8355c8d71b56f547c06,193535274,scientific_first_time
-2026-08-15T18:24:08Z,20260815T180544Z-f80be290,chunk_01,valid_1016_c_1.nii.gz,0822655925702630f38d8a9ed1a97ebcb8d8371a54b427c93dfdff3f79d28320,147454311,scientific_first_time
-2026-08-15T18:24:27Z,20260815T180544Z-f80be290,chunk_01,valid_1016_c_2.nii.gz,c4c5f246d659a3ef030d740c3d91fda0ae9e90aeed28b086aa9696a8dbf2422e,166552308,scientific_first_time
-2026-08-15T18:24:44Z,20260815T180544Z-f80be290,chunk_01,valid_1016_d_1.nii.gz,932d9eebf16f10b14656b3d1ec33ddab2ae461b8b4e8f5bada3baf9c44b455c1,137270317,scientific_first_time
-2026-08-15T18:24:59Z,20260815T180544Z-f80be290,chunk_01,valid_1016_d_2.nii.gz,e1bf2196554873c3b3fdd1c95f51dcde05ada86075a2ceda522887b052d06b14,155749335,scientific_first_time
-2026-08-15T18:25:15Z,20260815T180544Z-f80be290,chunk_01,valid_1016_e_1.nii.gz,dbae387da16be4ba7b72a9a3dad38b689434c50b7886eb4ae276d02c2182e8d0,136979026,scientific_first_time
-2026-08-15T18:25:32Z,20260815T180544Z-f80be290,chunk_01,valid_1016_e_2.nii.gz,3337b4e73e57d3975998014f36b2e76dd2f2a764750e90bf97a8ef3a0d45e868,154359864,scientific_first_time
-2026-08-15T18:25:50Z,20260815T180544Z-f80be290,chunk_01,valid_1016_f_1.nii.gz,f8d086be5d3faf658c0e32d89654a39e091d7077d1a564ac1538bc79ab558838,138839871,scientific_first_time
-2026-08-15T18:26:08Z,20260815T180544Z-f80be290,chunk_01,valid_1016_f_2.nii.gz,bb8de315d523ac3ae235b858c30ee45a565e12bb7c9eda9a5ce86eabd71e570b,157764004,scientific_first_time
-2026-08-15T18:26:24Z,20260815T180544Z-f80be290,chunk_01,valid_101_b_1.nii.gz,8266feab511c6138c0028122e1ad2eddf1ed935386b56363410864beafb4d91e,149037499,scientific_first_time
-2026-08-15T18:26:38Z,20260815T180544Z-f80be290,chunk_01,valid_101_b_2.nii.gz,4a233e76b139b01dbe50c40cf4938889e7b54521d7e8ac2ca9d6f2b86055c3f0,169667960,scientific_first_time
-2026-08-15T18:26:55Z,20260815T180544Z-f80be290,chunk_01,valid_1021_a_1.nii.gz,491b92bcf0e9e9bb9f11d1e8d746bb75c1a57994ecb8ed60279b9bd44e4101d2,143338434,scientific_first_time
-2026-08-15T18:27:14Z,20260815T180544Z-f80be290,chunk_01,valid_1021_a_2.nii.gz,a01c18daa6bc891b1a67ddb56489b714f85c2c7dc0f8b434bc2d27aa4d6a79b1,163293741,scientific_first_time
-2026-08-15T18:27:23Z,20260815T180544Z-f80be290,chunk_01,valid_1025_b_1.nii.gz,1744bf5984bd9618b14bb15db87e0cda3bbe1d8327b3e9988ccb5a08e701e014,173671734,scientific_first_time
-2026-08-15T18:27:45Z,20260815T180544Z-f80be290,chunk_01,valid_1025_b_2.nii.gz,c3962120a3b6d411d1a424a36389748bdc8bba374eb411ffe4d696065861abd5,199243139,scientific_first_time
-2026-08-15T18:28:05Z,20260815T180544Z-f80be290,chunk_01,valid_1040_a_1.nii.gz,581734d9a7c4ab4d8781cc94ebb4d632bea2ad1aeaa4b4d5372a826033e6037b,170506271,scientific_first_time
-2026-08-15T18:28:27Z,20260815T180544Z-f80be290,chunk_01,valid_1040_a_2.nii.gz,583837e1471404dfcb0fe3504f0abf40ca956427cb3e513ec910a4037874a9cb,194451448,scientific_first_time
-2026-08-15T18:28:43Z,20260815T180544Z-f80be290,chunk_01,valid_1043_a_1.nii.gz,1c1a35f5c7e5a0d245299d8c8eb6e07f042466912e22292ea34639c962aee67b,154448433,scientific_first_time
-2026-08-15T18:29:04Z,20260815T180544Z-f80be290,chunk_01,valid_1043_a_2.nii.gz,c3cb021d8d88bc0cd3481355d6ec60171f024e2b39c7fd9b1f7d3c77b544c097,173199037,scientific_first_time
-2026-08-15T18:29:24Z,20260815T180544Z-f80be290,chunk_01,valid_1055_a_1.nii.gz,d1777b2d2aba17ad24c2c58fdfe293ab1b5d08071382761bda5fb787fe08ccf4,182552623,scientific_first_time
-2026-08-15T18:29:45Z,20260815T180544Z-f80be290,chunk_01,valid_1055_a_2.nii.gz,9e57d94243b4a9572a205d0545bec1620a2371858f0af1fb6f080072ca042f9b,206883146,scientific_first_time
-2026-08-15T18:30:06Z,20260815T180544Z-f80be290,chunk_01,valid_1060_a_1.nii.gz,67721d0031729da213ffc6d7cb76f26b7c640046a45a07d93a4639d5f970ae93,155934960,scientific_first_time
-2026-08-15T18:30:23Z,20260815T180544Z-f80be290,chunk_01,valid_1060_a_2.nii.gz,01e63886417c721d116484575fad1f3054f1cbc81ea7db5353f5a621f53dcfbc,176442054,scientific_first_time
-2026-08-15T18:30:38Z,20260815T180544Z-f80be290,chunk_01,valid_1062_a_1.nii.gz,4eebe6c82d6494a8d86955f5eddefb2ae7f317d19735d8f1efc4d994e90123e4,128151411,scientific_first_time
-2026-08-15T18:30:56Z,20260815T180544Z-f80be290,chunk_01,valid_1062_a_2.nii.gz,bf8c2bd94a2e71c0949695146778491e3c2ecadc0e9babf4eb6bc82375b3590f,147148023,scientific_first_time
-2026-08-15T18:31:16Z,20260815T180544Z-f80be290,chunk_01,valid_1065_a_1.nii.gz,710fca0232a57f2844713d88799d14e467aaff1283bc56866bb7501a370ed68d,157712715,scientific_first_time
-2026-08-15T18:31:36Z,20260815T180544Z-f80be290,chunk_01,valid_1065_a_2.nii.gz,3ca21c1f105b720e55a94d04e005e5ad3684c8e29943a8668c9e742de021808e,176722860,scientific_first_time
-2026-08-15T18:31:51Z,20260815T180544Z-f80be290,chunk_01,valid_1069_b_1.nii.gz,3f22543e04c45e48e7a2e3dd962eb9f9e32b16a272aa89f84caf187746296449,131165553,scientific_first_time
-2026-08-15T18:32:09Z,20260815T180544Z-f80be290,chunk_01,valid_1069_b_2.nii.gz,a0abb7124f236bd0a38c4672a6c65ba88145a5800516c0db96610b353dc7fca4,148115571,scientific_first_time
-2026-08-15T18:32:25Z,20260815T180544Z-f80be290,chunk_01,valid_1070_a_1.nii.gz,383cfa6a7b2a102e7a6bb412b56e7bf0436ae2b8e4533bcb256a0781c9ccaaa6,137449442,scientific_first_time
-2026-08-15T18:32:43Z,20260815T180544Z-f80be290,chunk_01,valid_1070_a_2.nii.gz,eb57dfbcbac6745055269321df9849e5535a1b0dcd22a09d935fe9f4164ba9d4,156485560,scientific_first_time
-2026-08-15T18:33:03Z,20260815T180544Z-f80be290,chunk_01,valid_1081_b_1.nii.gz,cf656a11ac0a49b51a0619676b1f2d97fd2ba9ff02ef59ca99dc5fae6ee502fa,165715608,scientific_first_time
-2026-08-15T18:33:24Z,20260815T180544Z-f80be290,chunk_01,valid_1081_b_2.nii.gz,699b25cf0fde077d8f7abe4e88975d3c3c9155e5f3a73826bc28ba46ca10b9e3,188454629,scientific_first_time
-2026-08-15T18:33:42Z,20260815T180544Z-f80be290,chunk_01,valid_1082_a_1.nii.gz,8c198e1e95f48394846fdba13414a719e3688b5bc7c0a7afd013db0f02cf72f8,142717016,scientific_first_time
-2026-08-15T18:34:01Z,20260815T180544Z-f80be290,chunk_01,valid_1082_a_2.nii.gz,29ebf73dbb3b9840ca1b6ed6c5009ac05080b0f97c1345c05f3f96472aeae44b,162410072,scientific_first_time
-2026-08-15T18:34:23Z,20260815T180544Z-f80be290,chunk_01,valid_1088_a_1.nii.gz,c95f5e8325e41abff4e13ac57d870316dcc17f029694e9b9e9437097cf9f67be,156111153,scientific_first_time
-2026-08-15T18:34:43Z,20260815T180544Z-f80be290,chunk_01,valid_1088_a_2.nii.gz,c1e279aad7888665cdace7eac6977b80dcef55193ff7a9ae3e25a953287f3bde,177847750,scientific_first_time
-2026-08-15T18:35:03Z,20260815T180544Z-f80be290,chunk_01,valid_1091_a_1.nii.gz,a4b8ca5d86ff0472b93d97a641f8daa7969179f2022278ed904297ec49653e50,174068042,scientific_first_time
-2026-08-15T18:35:25Z,20260815T180544Z-f80be290,chunk_01,valid_1091_a_2.nii.gz,d9abc50310c4c1a83b8796632093048718866f37b41b41234b18cab718e7f4cb,197921350,scientific_first_time
-2026-08-15T18:35:43Z,20260815T180544Z-f80be290,chunk_01,valid_1094_a_1.nii.gz,7c5a5c4735ab2f9326c23809184f265ad3cd4351577da027945e79a914a5a215,154387136,scientific_first_time
-2026-08-15T18:36:04Z,20260815T180544Z-f80be290,chunk_01,valid_1094_a_2.nii.gz,43355b509f2064db6cfa432881cd8e2237e1b4f39c896bbf154109b7dfc4d4cc,173369559,scientific_first_time
-2026-08-15T18:36:17Z,20260815T180544Z-f80be290,chunk_01,valid_1097_b_1.nii.gz,859bcc6d1e2f75c5db185651d32f85d304251c8026824a85204bad995083496f,138445634,scientific_first_time
-2026-08-15T18:36:36Z,20260815T180544Z-f80be290,chunk_01,valid_1097_b_2.nii.gz,c0958b966797310d8a6d3c2c67bd8a42998fd395f379c7e55f09e13f78dc57fc,156372977,scientific_first_time
-2026-08-15T18:36:56Z,20260815T180544Z-f80be290,chunk_01,valid_1100_a_1.nii.gz,db889b5cae5dbb657e6c7b5d2957152f2f1cbe8ce99c67029ed764292c094af3,178128651,scientific_first_time
-2026-08-15T18:37:20Z,20260815T180544Z-f80be290,chunk_01,valid_1100_a_2.nii.gz,75be6a1d913063c9f795c19151a97fb0de5a6779e5150dae65e684306238d3bb,203150136,scientific_first_time
-2026-08-15T18:37:37Z,20260815T180544Z-f80be290,chunk_01,valid_1119_a_1.nii.gz,a0e3265eda65fd905c11ad569fbea706780c1174a1c7127e1f4f55ca35f4fb4a,144404149,scientific_first_time
-2026-08-15T18:37:53Z,20260815T180544Z-f80be290,chunk_01,valid_1119_a_2.nii.gz,4af080d9a015496de0e4473cfc10d944b2c5f1e62a5e2048bcaa41348aa1899d,164500987,scientific_first_time
-2026-08-15T18:46:33Z,20260815T180544Z-f80be290,chunk_02,valid_1121_a_1.nii.gz,60ce4439c20e2eac632f3c64bac6e90eb19af8b6c7c18aaf7c27d19a2eb92595,141633212,scientific_first_time
-2026-08-15T18:46:52Z,20260815T180544Z-f80be290,chunk_02,valid_1121_a_2.nii.gz,53dc90dacc425bf418c1123bea0129c93cdd293ca2e4575c606bb258a73c7786,161891953,scientific_first_time
-2026-08-15T18:47:05Z,20260815T180544Z-f80be290,chunk_02,valid_1123_a_1.nii.gz,00da011f21c9e739943fc5343e13274b5cb083587c52c53948c86d02643ff0d4,142382899,scientific_first_time
-2026-08-15T18:47:36Z,20260815T180544Z-f80be290,chunk_02,valid_1123_a_2.nii.gz,2534c04ea2e94bb96dec43c152702343712231ecf206827a2220ae72094916f6,160910582,scientific_first_time
-2026-08-15T18:47:58Z,20260815T180544Z-f80be290,chunk_02,valid_1124_a_1.nii.gz,f1312567b0e7f850fc310de784fac057caa4f53f7c78a7c4c7bdf460a10c5144,189612974,scientific_first_time
-2026-08-15T18:48:16Z,20260815T180544Z-f80be290,chunk_02,valid_1124_a_2.nii.gz,08128297cfdc17c2f5954be1b7445bc76d6380aa4496e6bb47e12b811444f4ee,214306432,scientific_first_time
-2026-08-15T18:48:31Z,20260815T180544Z-f80be290,chunk_02,valid_1131_b_1.nii.gz,473f6936860eeaa1cac1d763dafa35ae7cd6b018fc00be0bb909a23c65f6bebf,141565704,scientific_first_time
+2026-08-15T09:57:01Z,20260815T094338Z-571b8061,anchor,[CT-RATE volume ID removed],b058a53eff9f226dbff9725fade98fde412ac56e78a976e404e5c77e8e84f7bd,151159501,qa_retry
+2026-08-15T09:57:25Z,20260815T094338Z-571b8061,anchor,[CT-RATE volume ID removed],dd581f82142646a4ad616cfc6f6b4a6ce8a058f029d47cff04004f1fc7bc2751,169076848,qa_retry
+2026-08-15T18:23:22Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],b058a53eff9f226dbff9725fade98fde412ac56e78a976e404e5c77e8e84f7bd,151159501,scientific_first_time
+2026-08-15T18:23:25Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],dd581f82142646a4ad616cfc6f6b4a6ce8a058f029d47cff04004f1fc7bc2751,169076848,scientific_first_time
+2026-08-15T18:23:33Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],8c15f10eb5f0a40212c55e71cfeb208f807ce791fd3cd555bee0854525c8f7f5,172856568,scientific_first_time
+2026-08-15T18:23:50Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],8b0a0b89486231716c29b7fd65cd9fc47ddd643f7338d8355c8d71b56f547c06,193535274,scientific_first_time
+2026-08-15T18:24:08Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],0822655925702630f38d8a9ed1a97ebcb8d8371a54b427c93dfdff3f79d28320,147454311,scientific_first_time
+2026-08-15T18:24:27Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],c4c5f246d659a3ef030d740c3d91fda0ae9e90aeed28b086aa9696a8dbf2422e,166552308,scientific_first_time
+2026-08-15T18:24:44Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],932d9eebf16f10b14656b3d1ec33ddab2ae461b8b4e8f5bada3baf9c44b455c1,137270317,scientific_first_time
+2026-08-15T18:24:59Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],e1bf2196554873c3b3fdd1c95f51dcde05ada86075a2ceda522887b052d06b14,155749335,scientific_first_time
+2026-08-15T18:25:15Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],dbae387da16be4ba7b72a9a3dad38b689434c50b7886eb4ae276d02c2182e8d0,136979026,scientific_first_time
+2026-08-15T18:25:32Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],3337b4e73e57d3975998014f36b2e76dd2f2a764750e90bf97a8ef3a0d45e868,154359864,scientific_first_time
+2026-08-15T18:25:50Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],f8d086be5d3faf658c0e32d89654a39e091d7077d1a564ac1538bc79ab558838,138839871,scientific_first_time
+2026-08-15T18:26:08Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],bb8de315d523ac3ae235b858c30ee45a565e12bb7c9eda9a5ce86eabd71e570b,157764004,scientific_first_time
+2026-08-15T18:26:24Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],8266feab511c6138c0028122e1ad2eddf1ed935386b56363410864beafb4d91e,149037499,scientific_first_time
+2026-08-15T18:26:38Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],4a233e76b139b01dbe50c40cf4938889e7b54521d7e8ac2ca9d6f2b86055c3f0,169667960,scientific_first_time
+2026-08-15T18:26:55Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],491b92bcf0e9e9bb9f11d1e8d746bb75c1a57994ecb8ed60279b9bd44e4101d2,143338434,scientific_first_time
+2026-08-15T18:27:14Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],a01c18daa6bc891b1a67ddb56489b714f85c2c7dc0f8b434bc2d27aa4d6a79b1,163293741,scientific_first_time
+2026-08-15T18:27:23Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],1744bf5984bd9618b14bb15db87e0cda3bbe1d8327b3e9988ccb5a08e701e014,173671734,scientific_first_time
+2026-08-15T18:27:45Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],c3962120a3b6d411d1a424a36389748bdc8bba374eb411ffe4d696065861abd5,199243139,scientific_first_time
+2026-08-15T18:28:05Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],581734d9a7c4ab4d8781cc94ebb4d632bea2ad1aeaa4b4d5372a826033e6037b,170506271,scientific_first_time
+2026-08-15T18:28:27Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],583837e1471404dfcb0fe3504f0abf40ca956427cb3e513ec910a4037874a9cb,194451448,scientific_first_time
+2026-08-15T18:28:43Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],1c1a35f5c7e5a0d245299d8c8eb6e07f042466912e22292ea34639c962aee67b,154448433,scientific_first_time
+2026-08-15T18:29:04Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],c3cb021d8d88bc0cd3481355d6ec60171f024e2b39c7fd9b1f7d3c77b544c097,173199037,scientific_first_time
+2026-08-15T18:29:24Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],d1777b2d2aba17ad24c2c58fdfe293ab1b5d08071382761bda5fb787fe08ccf4,182552623,scientific_first_time
+2026-08-15T18:29:45Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],9e57d94243b4a9572a205d0545bec1620a2371858f0af1fb6f080072ca042f9b,206883146,scientific_first_time
+2026-08-15T18:30:06Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],67721d0031729da213ffc6d7cb76f26b7c640046a45a07d93a4639d5f970ae93,155934960,scientific_first_time
+2026-08-15T18:30:23Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],01e63886417c721d116484575fad1f3054f1cbc81ea7db5353f5a621f53dcfbc,176442054,scientific_first_time
+2026-08-15T18:30:38Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],4eebe6c82d6494a8d86955f5eddefb2ae7f317d19735d8f1efc4d994e90123e4,128151411,scientific_first_time
+2026-08-15T18:30:56Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],bf8c2bd94a2e71c0949695146778491e3c2ecadc0e9babf4eb6bc82375b3590f,147148023,scientific_first_time
+2026-08-15T18:31:16Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],710fca0232a57f2844713d88799d14e467aaff1283bc56866bb7501a370ed68d,157712715,scientific_first_time
+2026-08-15T18:31:36Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],3ca21c1f105b720e55a94d04e005e5ad3684c8e29943a8668c9e742de021808e,176722860,scientific_first_time
+2026-08-15T18:31:51Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],3f22543e04c45e48e7a2e3dd962eb9f9e32b16a272aa89f84caf187746296449,131165553,scientific_first_time
+2026-08-15T18:32:09Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],a0abb7124f236bd0a38c4672a6c65ba88145a5800516c0db96610b353dc7fca4,148115571,scientific_first_time
+2026-08-15T18:32:25Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],383cfa6a7b2a102e7a6bb412b56e7bf0436ae2b8e4533bcb256a0781c9ccaaa6,137449442,scientific_first_time
+2026-08-15T18:32:43Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],eb57dfbcbac6745055269321df9849e5535a1b0dcd22a09d935fe9f4164ba9d4,156485560,scientific_first_time
+2026-08-15T18:33:03Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],cf656a11ac0a49b51a0619676b1f2d97fd2ba9ff02ef59ca99dc5fae6ee502fa,165715608,scientific_first_time
+2026-08-15T18:33:24Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],699b25cf0fde077d8f7abe4e88975d3c3c9155e5f3a73826bc28ba46ca10b9e3,188454629,scientific_first_time
+2026-08-15T18:33:42Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],8c198e1e95f48394846fdba13414a719e3688b5bc7c0a7afd013db0f02cf72f8,142717016,scientific_first_time
+2026-08-15T18:34:01Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],29ebf73dbb3b9840ca1b6ed6c5009ac05080b0f97c1345c05f3f96472aeae44b,162410072,scientific_first_time
+2026-08-15T18:34:23Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],c95f5e8325e41abff4e13ac57d870316dcc17f029694e9b9e9437097cf9f67be,156111153,scientific_first_time
+2026-08-15T18:34:43Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],c1e279aad7888665cdace7eac6977b80dcef55193ff7a9ae3e25a953287f3bde,177847750,scientific_first_time
+2026-08-15T18:35:03Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],a4b8ca5d86ff0472b93d97a641f8daa7969179f2022278ed904297ec49653e50,174068042,scientific_first_time
+2026-08-15T18:35:25Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],d9abc50310c4c1a83b8796632093048718866f37b41b41234b18cab718e7f4cb,197921350,scientific_first_time
+2026-08-15T18:35:43Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],7c5a5c4735ab2f9326c23809184f265ad3cd4351577da027945e79a914a5a215,154387136,scientific_first_time
+2026-08-15T18:36:04Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],43355b509f2064db6cfa432881cd8e2237e1b4f39c896bbf154109b7dfc4d4cc,173369559,scientific_first_time
+2026-08-15T18:36:17Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],859bcc6d1e2f75c5db185651d32f85d304251c8026824a85204bad995083496f,138445634,scientific_first_time
+2026-08-15T18:36:36Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],c0958b966797310d8a6d3c2c67bd8a42998fd395f379c7e55f09e13f78dc57fc,156372977,scientific_first_time
+2026-08-15T18:36:56Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],db889b5cae5dbb657e6c7b5d2957152f2f1cbe8ce99c67029ed764292c094af3,178128651,scientific_first_time
+2026-08-15T18:37:20Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],75be6a1d913063c9f795c19151a97fb0de5a6779e5150dae65e684306238d3bb,203150136,scientific_first_time
+2026-08-15T18:37:37Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],a0e3265eda65fd905c11ad569fbea706780c1174a1c7127e1f4f55ca35f4fb4a,144404149,scientific_first_time
+2026-08-15T18:37:53Z,20260815T180544Z-f80be290,chunk_01,[CT-RATE volume ID removed],4af080d9a015496de0e4473cfc10d944b2c5f1e62a5e2048bcaa41348aa1899d,164500987,scientific_first_time
+2026-08-15T18:46:33Z,20260815T180544Z-f80be290,chunk_02,[CT-RATE volume ID removed],60ce4439c20e2eac632f3c64bac6e90eb19af8b6c7c18aaf7c27d19a2eb92595,141633212,scientific_first_time
+2026-08-15T18:46:52Z,20260815T180544Z-f80be290,chunk_02,[CT-RATE volume ID removed],53dc90dacc425bf418c1123bea0129c93cdd293ca2e4575c606bb258a73c7786,161891953,scientific_first_time
+2026-08-15T18:47:05Z,20260815T180544Z-f80be290,chunk_02,[CT-RATE volume ID removed],00da011f21c9e739943fc5343e13274b5cb083587c52c53948c86d02643ff0d4,142382899,scientific_first_time
+2026-08-15T18:47:36Z,20260815T180544Z-f80be290,chunk_02,[CT-RATE volume ID removed],2534c04ea2e94bb96dec43c152702343712231ecf206827a2220ae72094916f6,160910582,scientific_first_time
+2026-08-15T18:47:58Z,20260815T180544Z-f80be290,chunk_02,[CT-RATE volume ID removed],f1312567b0e7f850fc310de784fac057caa4f53f7c78a7c4c7bdf460a10c5144,189612974,scientific_first_time
+2026-08-15T18:48:16Z,20260815T180544Z-f80be290,chunk_02,[CT-RATE volume ID removed],08128297cfdc17c2f5954be1b7445bc76d6380aa4496e6bb47e12b811444f4ee,214306432,scientific_first_time
+2026-08-15T18:48:31Z,20260815T180544Z-f80be290,chunk_02,[CT-RATE volume ID removed],473f6936860eeaa1cac1d763dafa35ae7cd6b018fc00be0bb909a23c65f6bebf,141565704,scientific_first_time
 session_id,started_utc,phase
 20260815T090235Z-845af11a,2026-08-15T09:02:35Z,B
 20260815T094338Z-571b8061,2026-08-15T09:43:39Z,B
@@ -3374,8 +3374,8 @@ index a3017a0d17ec6f7b8878d1e02924f523b94d85f3..b1e9a3b04e8b593f89364e5d3cc95748
 -
 -| Execution | Input | Result | Time | Peak GPU memory |
 -|---|---|---|---:|---:|
--| `exec1_A` | Br40f `valid_1004_a_1.nii.gz` | 18 finite named scores | 5.21 s | 4.10 GB |
--| `exec2_B` | Br60f `valid_1004_a_2.nii.gz` | 18 finite named scores | 4.96 s | 4.10 GB |
+-| `exec1_A` | Br40f `[CT-RATE volume ID removed]` | 18 finite named scores | 5.21 s | 4.10 GB |
+-| `exec2_B` | Br60f `[CT-RATE volume ID removed]` | 18 finite named scores | 4.96 s | 4.10 GB |
 -| `exec3_A_repeat` | repeated Br40f A | 18 finite named scores, bit-identical to `exec1_A` | 4.81 s | 4.10 GB |
 +The deterministic, frozen-checkpoint study satisfied contract v2. It completed the
 +full manifest and both authorized analysis tiers with no validity failure. The
@@ -3685,8 +3685,8 @@ index a3017a0d17ec6f7b8878d1e02924f523b94d85f3..b1e9a3b04e8b593f89364e5d3cc95748
 -
 -| Execution | Input | Result | Time | Peak GPU memory |
 -|---|---|---|---:|---:|
--| `exec1_A` | Br40f `valid_1004_a_1.nii.gz` | 18 finite named scores | 5.21 s | 4.10 GB |
--| `exec2_B` | Br60f `valid_1004_a_2.nii.gz` | 18 finite named scores | 4.96 s | 4.10 GB |
+-| `exec1_A` | Br40f `[CT-RATE volume ID removed]` | 18 finite named scores | 5.21 s | 4.10 GB |
+-| `exec2_B` | Br60f `[CT-RATE volume ID removed]` | 18 finite named scores | 4.96 s | 4.10 GB |
 -| `exec3_A_repeat` | repeated Br40f A | 18 finite named scores, bit-identical to `exec1_A` | 4.81 s | 4.10 GB |
 +The deterministic, frozen-checkpoint study satisfied contract v2. It completed the
 +full manifest and both authorized analysis tiers with no validity failure. The
@@ -4024,8 +4024,8 @@ index a3017a0..b1e9a3b 100644
 -
 -| Execution | Input | Result | Time | Peak GPU memory |
 -|---|---|---|---:|---:|
--| `exec1_A` | Br40f `valid_1004_a_1.nii.gz` | 18 finite named scores | 5.21 s | 4.10 GB |
--| `exec2_B` | Br60f `valid_1004_a_2.nii.gz` | 18 finite named scores | 4.96 s | 4.10 GB |
+-| `exec1_A` | Br40f `[CT-RATE volume ID removed]` | 18 finite named scores | 5.21 s | 4.10 GB |
+-| `exec2_B` | Br60f `[CT-RATE volume ID removed]` | 18 finite named scores | 4.96 s | 4.10 GB |
 -| `exec3_A_repeat` | repeated Br40f A | 18 finite named scores, bit-identical to `exec1_A` | 4.81 s | 4.10 GB |
 -
 -Total recorded GPU time was 0.250 minutes, below the 45-minute cap. Batch size was
@@ -4167,8 +4167,8 @@ index a3017a0d17ec6f7b8878d1e02924f523b94d85f3..b1e9a3b04e8b593f89364e5d3cc95748
 -
 -| Execution | Input | Result | Time | Peak GPU memory |
 -|---|---|---|---:|---:|
--| `exec1_A` | Br40f `valid_1004_a_1.nii.gz` | 18 finite named scores | 5.21 s | 4.10 GB |
--| `exec2_B` | Br60f `valid_1004_a_2.nii.gz` | 18 finite named scores | 4.96 s | 4.10 GB |
+-| `exec1_A` | Br40f `[CT-RATE volume ID removed]` | 18 finite named scores | 5.21 s | 4.10 GB |
+-| `exec2_B` | Br60f `[CT-RATE volume ID removed]` | 18 finite named scores | 4.96 s | 4.10 GB |
 -| `exec3_A_repeat` | repeated Br40f A | 18 finite named scores, bit-identical to `exec1_A` | 4.81 s | 4.10 GB |
 +The deterministic, frozen-checkpoint study satisfied contract v2. It completed the
 +full manifest and both authorized analysis tiers with no validity failure. The
@@ -4504,8 +4504,8 @@ index a3017a0d17ec6f7b8878d1e02924f523b94d85f3..c45e393dc0f0e9c470c36b057f68a24f
  
 -| Execution | Input | Result | Time | Peak GPU memory |
 -|---|---|---|---:|---:|
--| `exec1_A` | Br40f `valid_1004_a_1.nii.gz` | 18 finite named scores | 5.21 s | 4.10 GB |
--| `exec2_B` | Br60f `valid_1004_a_2.nii.gz` | 18 finite named scores | 4.96 s | 4.10 GB |
+-| `exec1_A` | Br40f `[CT-RATE volume ID removed]` | 18 finite named scores | 5.21 s | 4.10 GB |
+-| `exec2_B` | Br60f `[CT-RATE volume ID removed]` | 18 finite named scores | 4.96 s | 4.10 GB |
 -| `exec3_A_repeat` | repeated Br40f A | 18 finite named scores, bit-identical to `exec1_A` | 4.81 s | 4.10 GB |
 +The result does not establish a specific frequency band, anatomical cue, accuracy,
 +clinical reliability, concept validity, localization, cross-vendor generalization,
@@ -4868,8 +4868,8 @@ index a3017a0d17ec6f7b8878d1e02924f523b94d85f3..c45e393dc0f0e9c470c36b057f68a24f
  
 -| Execution | Input | Result | Time | Peak GPU memory |
 -|---|---|---|---:|---:|
--| `exec1_A` | Br40f `valid_1004_a_1.nii.gz` | 18 finite named scores | 5.21 s | 4.10 GB |
--| `exec2_B` | Br60f `valid_1004_a_2.nii.gz` | 18 finite named scores | 4.96 s | 4.10 GB |
+-| `exec1_A` | Br40f `[CT-RATE volume ID removed]` | 18 finite named scores | 5.21 s | 4.10 GB |
+-| `exec2_B` | Br60f `[CT-RATE volume ID removed]` | 18 finite named scores | 4.96 s | 4.10 GB |
 -| `exec3_A_repeat` | repeated Br40f A | 18 finite named scores, bit-identical to `exec1_A` | 4.81 s | 4.10 GB |
 +The result does not establish a specific frequency band, anatomical cue, accuracy,
 +clinical reliability, concept validity, localization, cross-vendor generalization,
@@ -5494,8 +5494,8 @@ index a3017a0d17ec6f7b8878d1e02924f523b94d85f3..c45e393dc0f0e9c470c36b057f68a24f
  
 -| Execution | Input | Result | Time | Peak GPU memory |
 -|---|---|---|---:|---:|
--| `exec1_A` | Br40f `valid_1004_a_1.nii.gz` | 18 finite named scores | 5.21 s | 4.10 GB |
--| `exec2_B` | Br60f `valid_1004_a_2.nii.gz` | 18 finite named scores | 4.96 s | 4.10 GB |
+-| `exec1_A` | Br40f `[CT-RATE volume ID removed]` | 18 finite named scores | 5.21 s | 4.10 GB |
+-| `exec2_B` | Br60f `[CT-RATE volume ID removed]` | 18 finite named scores | 4.96 s | 4.10 GB |
 -| `exec3_A_repeat` | repeated Br40f A | 18 finite named scores, bit-identical to `exec1_A` | 4.81 s | 4.10 GB |
 +The result does not establish a specific frequency band, anatomical cue, accuracy,
 +clinical reliability, concept validity, localization, cross-vendor generalization,
@@ -5839,8 +5839,8 @@ index a3017a0d17ec6f7b8878d1e02924f523b94d85f3..bb55b8f8e2924395aac7728433294681
 -
 -| Execution | Input | Result | Time | Peak GPU memory |
 -|---|---|---|---:|---:|
--| `exec1_A` | Br40f `valid_1004_a_1.nii.gz` | 18 finite named scores | 5.21 s | 4.10 GB |
--| `exec2_B` | Br60f `valid_1004_a_2.nii.gz` | 18 finite named scores | 4.96 s | 4.10 GB |
+-| `exec1_A` | Br40f `[CT-RATE volume ID removed]` | 18 finite named scores | 5.21 s | 4.10 GB |
+-| `exec2_B` | Br60f `[CT-RATE volume ID removed]` | 18 finite named scores | 4.96 s | 4.10 GB |
 -| `exec3_A_repeat` | repeated Br40f A | 18 finite named scores, bit-identical to `exec1_A` | 4.81 s | 4.10 GB |
 -
 -Total recorded GPU time was 0.250 minutes, below the 45-minute cap. Batch size was
@@ -6201,8 +6201,8 @@ index a3017a0d17ec6f7b8878d1e02924f523b94d85f3..bb55b8f8e2924395aac7728433294681
 -
 -| Execution | Input | Result | Time | Peak GPU memory |
 -|---|---|---|---:|---:|
--| `exec1_A` | Br40f `valid_1004_a_1.nii.gz` | 18 finite named scores | 5.21 s | 4.10 GB |
--| `exec2_B` | Br60f `valid_1004_a_2.nii.gz` | 18 finite named scores | 4.96 s | 4.10 GB |
+-| `exec1_A` | Br40f `[CT-RATE volume ID removed]` | 18 finite named scores | 5.21 s | 4.10 GB |
+-| `exec2_B` | Br60f `[CT-RATE volume ID removed]` | 18 finite named scores | 4.96 s | 4.10 GB |
 -| `exec3_A_repeat` | repeated Br40f A | 18 finite named scores, bit-identical to `exec1_A` | 4.81 s | 4.10 GB |
 -
 -Total recorded GPU time was 0.250 minutes, below the 45-minute cap. Batch size was
@@ -6733,8 +6733,8 @@ index a3017a0d17ec6f7b8878d1e02924f523b94d85f3..bb55b8f8e2924395aac7728433294681
 -
 -| Execution | Input | Result | Time | Peak GPU memory |
 -|---|---|---|---:|---:|
--| `exec1_A` | Br40f `valid_1004_a_1.nii.gz` | 18 finite named scores | 5.21 s | 4.10 GB |
--| `exec2_B` | Br60f `valid_1004_a_2.nii.gz` | 18 finite named scores | 4.96 s | 4.10 GB |
+-| `exec1_A` | Br40f `[CT-RATE volume ID removed]` | 18 finite named scores | 5.21 s | 4.10 GB |
+-| `exec2_B` | Br60f `[CT-RATE volume ID removed]` | 18 finite named scores | 4.96 s | 4.10 GB |
 -| `exec3_A_repeat` | repeated Br40f A | 18 finite named scores, bit-identical to `exec1_A` | 4.81 s | 4.10 GB |
 -
 -Total recorded GPU time was 0.250 minutes, below the 45-minute cap. Batch size was
@@ -7145,8 +7145,8 @@ index a3017a0d17ec6f7b8878d1e02924f523b94d85f3..bb55b8f8e2924395aac7728433294681
 -
 -| Execution | Input | Result | Time | Peak GPU memory |
 -|---|---|---|---:|---:|
--| `exec1_A` | Br40f `valid_1004_a_1.nii.gz` | 18 finite named scores | 5.21 s | 4.10 GB |
--| `exec2_B` | Br60f `valid_1004_a_2.nii.gz` | 18 finite named scores | 4.96 s | 4.10 GB |
+-| `exec1_A` | Br40f `[CT-RATE volume ID removed]` | 18 finite named scores | 5.21 s | 4.10 GB |
+-| `exec2_B` | Br60f `[CT-RATE volume ID removed]` | 18 finite named scores | 4.96 s | 4.10 GB |
 -| `exec3_A_repeat` | repeated Br40f A | 18 finite named scores, bit-identical to `exec1_A` | 4.81 s | 4.10 GB |
 -
 -Total recorded GPU time was 0.250 minutes, below the 45-minute cap. Batch size was
@@ -7517,8 +7517,8 @@ index a3017a0d17ec6f7b8878d1e02924f523b94d85f3..bb55b8f8e2924395aac7728433294681
 -
 -| Execution | Input | Result | Time | Peak GPU memory |
 -|---|---|---|---:|---:|
--| `exec1_A` | Br40f `valid_1004_a_1.nii.gz` | 18 finite named scores | 5.21 s | 4.10 GB |
--| `exec2_B` | Br60f `valid_1004_a_2.nii.gz` | 18 finite named scores | 4.96 s | 4.10 GB |
+-| `exec1_A` | Br40f `[CT-RATE volume ID removed]` | 18 finite named scores | 5.21 s | 4.10 GB |
+-| `exec2_B` | Br60f `[CT-RATE volume ID removed]` | 18 finite named scores | 4.96 s | 4.10 GB |
 -| `exec3_A_repeat` | repeated Br40f A | 18 finite named scores, bit-identical to `exec1_A` | 4.81 s | 4.10 GB |
 -
 -Total recorded GPU time was 0.250 minutes, below the 45-minute cap. Batch size was
