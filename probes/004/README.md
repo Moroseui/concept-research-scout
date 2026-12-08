@@ -1,5 +1,7 @@
 # Probe 004 — contract v2: the 425-pair reconstruction-sensitivity floor study
 
+> **8 Dec 2026:** files listing CT-RATE volume names, patient numbers or per-volume scores were removed from this folder on the main branch to follow CT-RATE's terms, including the v1 reference scores mentioned below. Only aggregate results remain. See `results_v2/REMOVED_FILES.md` and the root `DATA_NOTICE.md`.
+
 `run.py` implements `ideas/004/probe_contract.yaml` (contract_version: 2),
 which supersedes the executed v1 load probe (PASSED 2026-08-12; the v1
 driver, README, and notebook are preserved in git history, and the v1 output

@@ -2,12 +2,12 @@
   "anchor": {
     "cross_session_tolerance": 0.0001,
     "input_sha256": {
-      "valid_1004_a_1.nii.gz": "b058a53eff9f226dbff9725fade98fde412ac56e78a976e404e5c77e8e84f7bd",
-      "valid_1004_a_2.nii.gz": "dd581f82142646a4ad616cfc6f6b4a6ce8a058f029d47cff04004f1fc7bc2751"
+      "[CT-RATE volume ID removed]": "b058a53eff9f226dbff9725fade98fde412ac56e78a976e404e5c77e8e84f7bd",
+      "[CT-RATE volume ID removed]": "dd581f82142646a4ad616cfc6f6b4a6ce8a058f029d47cff04004f1fc7bc2751"
     },
     "v1_reference_git_blob": "ea1cdd3fb463cafa9c1f7bc7ec048d2c7c320cc1",
-    "volume_A": "valid_1004_a_1.nii.gz",
-    "volume_B": "valid_1004_a_2.nii.gz"
+    "volume_A": "[CT-RATE volume ID removed]",
+    "volume_B": "[CT-RATE volume ID removed]"
   },
   "batch_size": 1,
   "budgets": {
